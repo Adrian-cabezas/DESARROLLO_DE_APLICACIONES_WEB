@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Pasajes - Desarrollo Web</title>
+    <style>
+        :root {
+            --verde-oscuro: #0f3d33;
+            --verde: #1d6f5a;
+            --verde-claro: #e3f1ec;
+            --ambar: #f2b134;
+            --fondo: #f3f6f5;
+            --texto: #1f2933;
+            --texto-suave: #52606d;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--texto);
+            background-color: var(--fondo);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Encabezado ---------- */
+        header {
+            background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 100%);
+            color: #ffffff;
+            padding: 64px 20px 56px;
+        }
+
+        .header-contenido {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            line-height: 1.2;
+            max-width: 20ch;
+        }
+
+        header h2 {
+            margin: 0 0 24px;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 400;
+            color: #d3ebe3;
+            max-width: 52ch;
+        }
+
+        header h3 {
+            display: inline-block;
+            margin: 0;
+            padding: 6px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--verde-oscuro);
+            background-color: var(--ambar);
+            border-radius: 999px;
+        }
+
+        /* ---------- Navegación ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: var(--verde-oscuro);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0 auto;
+            padding: 0 20px;
+            max-width: 960px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        nav a {
+            display: block;
+            padding: 14px 16px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            border-bottom-color: var(--ambar);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- Contenido principal ---------- */
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 20px 8px;
+        }
+
+        main section {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(15, 61, 51, 0.08);
+            scroll-margin-top: 70px;
+        }
+
+        main h2 {
+            margin: 0 0 16px;
+            font-size: 1.7rem;
+            color: var(--verde-oscuro);
+        }
+
+        main h2::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin-top: 8px;
+            background-color: var(--ambar);
+            border-radius: 2px;
+        }
+
+        main h3 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            color: var(--verde);
+        }
+
+        p { margin: 0 0 14px; }
+
+        /* Quiénes Somos */
+        .quienes-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .quienes-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* Servicios */
+        .servicios-lista {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .servicios-lista li {
+            padding: 14px 16px 14px 44px;
+            background-color: var(--verde-claro);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .servicios-lista li::before {
+            content: "\2713";
+            position: absolute;
+            left: 16px;
+            top: 14px;
+            font-weight: bold;
+            color: var(--verde);
+        }
+
+        article + article {
+            margin-top: 32px;
+        }
+
+        .video-contenedor {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #000000;
+        }
+
+        .video-contenedor iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Contacto */
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .contacto-grid p {
+            margin: 0;
+            padding: 16px;
+            background-color: var(--fondo);
+            border-radius: 10px;
+        }
+
+        .contacto-grid strong {
+            display: block;
+            color: var(--verde);
+        }
+
+        .contacto-grid a, .redes a {
+            color: var(--verde);
+            font-weight: 600;
+        }
+
+        .redes {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .redes a {
+            padding: 8px 18px;
+            border: 2px solid var(--verde);
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        .redes a:hover {
+            background-color: var(--verde);
+            color: #ffffff;
+        }
+
+        /* ---------- Información complementaria ---------- */
+        aside {
+            max-width: 960px;
+            margin: 0 auto 32px;
+            padding: 0 20px;
+        }
+
+        .aside-caja {
+            padding: 24px 28px;
+            background-color: #fff6e0;
+            border-left: 6px solid var(--ambar);
+            border-radius: 10px;
+        }
+
+        aside h2 {
+            margin: 0 0 12px;
+            font-size: 1.3rem;
+            color: var(--verde-oscuro);
+        }
+
+        aside ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        aside li { margin-bottom: 6px; }
+
+        /* ---------- Pie de página ---------- */
+        footer {
+            background-color: var(--verde-oscuro);
+            color: #d3ebe3;
+            text-align: center;
+            padding: 24px 20px;
+        }
+
+        footer p { margin: 0; }
+
+        /* ---------- Pantallas pequeñas ---------- */
+        @media (max-width: 700px) {
+            header { padding: 44px 20px 40px; }
+            main section { padding: 22px; }
+            .quienes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-contenido">
+            <h1>Sistema Web de Consulta y Reserva de Pasajes de Transporte</h1>
+            <h2>Plataforma web para consultar rutas, horarios y reservar boletos de transporte</h2>
+            <h3>Desarrollado por Luis Adrian Cabezas Navarrete</h3>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>
+                Bienvenido al Sistema Web de Consulta y Reserva de Pasajes de Transporte.
+                Aquí podrás revisar las rutas disponibles, conocer los horarios de salida
+                y reservar tu boleto sin necesidad de acudir a la terminal.
+            </p>
+        </section>
+
+        <section id="quienes-somos">
+            <h2>Quiénes Somos</h2>
+            <div class="quienes-grid">
+                <div>
+                    <p>
+                        El Sistema Web de Consulta y Reserva de Pasajes de Transporte es un proyecto
+                        académico desarrollado en la asignatura Desarrollo de Aplicaciones Web de la
+                        Universidad Estatal Amazónica. Nace de una necesidad frecuente: muchas personas
+                        pierden tiempo yendo a la terminal para averiguar horarios, comparar rutas o
+                        comprobar si aún quedan asientos disponibles.
+                    </p>
+                    <p>
+                        Nuestro objetivo es centralizar esa información en un solo sitio web, claro y
+                        fácil de usar, donde el pasajero pueda consultar rutas, revisar horarios y
+                        reservar su boleto desde cualquier dispositivo. Con ello se busca ahorrar
+                        tiempo, reducir las filas y brindar mayor seguridad al planificar un viaje.
+                        El proyecto se construye de forma progresiva, aplicando las buenas prácticas
+                        del lenguaje HTML5 y de la estructura semántica de una página web.
+                    </p>
+                </div>
+                <img src="autobus.svg" alt="Ilustración de un autobús de transporte interprovincial" width="400" height="240">
+            </div>
+        </section>
+
+        <section id="servicios">
+            <h2>Servicios</h2>
+            <article>
+                <h3>¿Qué podrás hacer en la plataforma?</h3>
+                <ul class="servicios-lista">
+                    <li>Consultar las rutas disponibles entre ciudades.</li>
+                    <li>Revisar los horarios de salida y llegada de cada unidad.</li>
+                    <li>Verificar la disponibilidad de asientos.</li>
+                    <li>Reservar boletos de forma rápida desde el computador o el celular.</li>
+                    <li>Recibir la confirmación de la reserva.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>Video relacionado</h3>
+                <p>Mira este video relacionado con el proyecto:</p>
+                <div class="video-contenedor">
+                    <iframe src="https://www.youtube.com/embed/OIdNX_LABQc"
+                            srcdoc="<style>html,body{margin:0;height:100%;background:#000}a{display:block;position:relative;height:100%}img{width:100%;height:100%;object-fit:cover;display:block}span{position:absolute;top:50%;left:50%;width:72px;height:50px;margin:-25px 0 0 -36px;background:#f00;border-radius:14px}span::after{content:'';position:absolute;top:14px;left:29px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}a:hover span{background:#c00}</style><a href='https://www.youtube.com/watch?v=OIdNX_LABQc' target='_blank' rel='noopener' aria-label='Ver el video en YouTube'><img src='https://img.youtube.com/vi/OIdNX_LABQc/hqdefault.jpg' alt='Miniatura del video'><span></span></a>"
+                            title="Video relacionado con el sistema de reserva de pasajes de transporte"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+                </div>
+                <p><a href="https://youtu.be/OIdNX_LABQc" target="_blank" rel="noopener">Ver el video directamente en YouTube</a></p>
+            </article>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contacto-grid">
+                <p><strong>Correo electrónico</strong> <a href="mailto:la.cabezasn@uea.edu.ec">la.cabezasn@uea.edu.ec</a></p>
+                <p><strong>Teléfono</strong> <a href="tel:+593989964302">0989964302</a></p>
+                <p><strong>Dirección</strong> Juan Bautista Aguirre</p>
+            </div>
+            <div class="redes">
+                <span>Síguenos en:</span>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://wa.me/593989964302" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <aside>
+        <div class="aside-caja">
+            <h2>Información importante</h2>
+            <ul>
+                <li>Horario de atención: lunes a viernes, de 08:00 a 18:00.</li>
+                <li>Promoción: descuento para estudiantes presentando su carné.</li>
+                <li>Recomendación: reserva con anticipación en feriados y fechas de alta demanda.</li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer>
+        <p>Luis Adrian Cabezas Navarrete | Desarrollo de Aplicaciones Web | 2026</p>
+    </footer>
+
+</body>
+</html>
