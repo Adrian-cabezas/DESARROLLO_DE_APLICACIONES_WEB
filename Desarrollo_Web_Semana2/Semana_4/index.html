@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Pasajes - Desarrollo Web</title>
+
+    <!-- Bootstrap 5 mediante CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tipografía Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados (CSS3) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado-principal">
+        <div class="container">
+            <h1>Sistema Web de Consulta y Reserva de Pasajes de Transporte</h1>
+            <h2>Plataforma web para consultar rutas, horarios y reservar boletos de transporte</h2>
+            <h3>Desarrollado por Luis Adrian Cabezas Navarrete</h3>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top menu-principal">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#inicio">Reserva de Pasajes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuNavegacion" aria-controls="menuNavegacion"
+                    aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+
+        <!-- ================= INICIO ================= -->
+        <section id="inicio" class="seccion-contenido text-center">
+            <h2 class="titulo-seccion">Inicio</h2>
+            <p class="lead mx-auto" style="max-width: 720px;">
+                Bienvenido al Sistema Web de Consulta y Reserva de Pasajes de Transporte.
+                Aquí podrás revisar las rutas disponibles, conocer los horarios de salida
+                y reservar tu boleto sin necesidad de acudir a la terminal.
+            </p>
+            <div class="botones-inicio mt-4">
+                <a href="#servicios" class="btn boton-principal me-md-2">Ver servicios</a>
+                <a href="#contacto" class="btn boton-secundario">Contáctanos</a>
+            </div>
+        </section>
+
+        <!-- ================= QUIÉNES SOMOS ================= -->
+        <section id="quienes-somos" class="seccion-contenido">
+            <h2 class="titulo-seccion">Quiénes Somos</h2>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <p>
+                        El Sistema Web de Consulta y Reserva de Pasajes de Transporte es un proyecto
+                        académico desarrollado en la asignatura Desarrollo de Aplicaciones Web de la
+                        Universidad Estatal Amazónica. Nace de una necesidad frecuente: muchas personas
+                        pierden tiempo yendo a la terminal para averiguar horarios, comparar rutas o
+                        comprobar si aún quedan asientos disponibles.
+                    </p>
+                    <p>
+                        Nuestro objetivo es centralizar esa información en un solo sitio web, claro y
+                        fácil de usar, donde el pasajero pueda consultar rutas, revisar horarios y
+                        reservar su boleto desde cualquier dispositivo. Con ello se busca ahorrar
+                        tiempo, reducir las filas y brindar mayor seguridad al planificar un viaje.
+                        El proyecto se construye de forma progresiva, aplicando las buenas prácticas
+                        del lenguaje HTML5, CSS3 y Bootstrap.
+                    </p>
+                </div>
+                <div class="col-lg-5">
+                    <img src="autobus.svg" class="img-fluid imagen-redondeada"
+                         alt="Ilustración de un autobús de transporte interprovincial"
+                         width="400" height="240">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SERVICIOS ================= -->
+        <section id="servicios" class="seccion-contenido">
+            <h2 class="titulo-seccion">Servicios</h2>
+
+            <p class="text-center mx-auto mb-4" style="max-width: 680px;">
+                Estas son las funcionalidades que ofrecerá la plataforma para que consultar y reservar
+                un pasaje sea una experiencia simple, rápida y organizada.
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">01</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">🗺️</div>
+                            <h3 class="card-title h5">Consulta de rutas</h3>
+                            <p class="card-text">Encuentra de forma rápida las rutas disponibles entre las ciudades que te interesan.</p>
+                            <ul class="lista-servicio">
+                                <li>Búsqueda por origen y destino</li>
+                                <li>Rutas directas y con paradas</li>
+                                <li>Información clara de cada empresa de transporte</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-rutas">Más información</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">02</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">🕒</div>
+                            <h3 class="card-title h5">Horarios de salida</h3>
+                            <p class="card-text">Conoce a qué hora sale y llega cada unidad para planificar tu viaje con tiempo.</p>
+                            <ul class="lista-servicio">
+                                <li>Horas de salida y de llegada</li>
+                                <li>Duración aproximada del recorrido</li>
+                                <li>Frecuencias durante el día</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-horarios">Más información</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">03</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">💺</div>
+                            <h3 class="card-title h5">Disponibilidad de asientos</h3>
+                            <p class="card-text">Verifica cuántos asientos quedan libres antes de decidir tu viaje.</p>
+                            <ul class="lista-servicio">
+                                <li>Asientos libres por cada viaje</li>
+                                <li>Elección del asiento preferido</li>
+                                <li>Evita viajar sin cupo</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-asientos">Más información</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">04</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">🎫</div>
+                            <h3 class="card-title h5">Reserva de boletos</h3>
+                            <p class="card-text">Reserva tu pasaje en pocos pasos, sin salir de casa ni hacer filas.</p>
+                            <ul class="lista-servicio">
+                                <li>Reserva desde computador o celular</li>
+                                <li>Proceso sencillo y rápido</li>
+                                <li>Sin filas en la terminal</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-reserva">Más información</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">05</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">✅</div>
+                            <h3 class="card-title h5">Confirmación de la reserva</h3>
+                            <p class="card-text">Recibe los datos de tu viaje para llegar a la terminal con tranquilidad.</p>
+                            <ul class="lista-servicio">
+                                <li>Comprobante con los datos del viaje</li>
+                                <li>Código de reserva único</li>
+                                <li>Aviso al correo electrónico</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-confirmacion">Más información</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card tarjeta-servicio h-100">
+                        <div class="card-body">
+                            <span class="numero-servicio">06</span>
+                            <div class="icono-servicio mb-3" aria-hidden="true">💬</div>
+                            <h3 class="card-title h5">Atención al pasajero</h3>
+                            <p class="card-text">Resuelve tus dudas antes y después de reservar con nuestro equipo.</p>
+                            <ul class="lista-servicio">
+                                <li>Contacto por correo y WhatsApp</li>
+                                <li>Horario de atención de lunes a viernes</li>
+                                <li>Ayuda con cambios y consultas</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer tarjeta-pie">
+                            <button type="button" class="btn boton-secundario btn-sm" data-bs-toggle="modal" data-bs-target="#modal-atencion">Más información</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <article class="mt-5">
+                <h3 class="h4 text-center mb-4" style="color: var(--verde);">¿Cómo reservar tu pasaje?</h3>
+                <div class="row row-cols-2 row-cols-lg-4 g-3 text-center">
+                    <div class="col">
+                        <div class="paso-reserva p-3 h-100">
+                            <div class="paso-numero">1</div>
+                            <h4 class="h6 fw-bold">Elige tu ruta</h4>
+                            <p class="mb-0 small">Selecciona el origen y el destino de tu viaje.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="paso-reserva p-3 h-100">
+                            <div class="paso-numero">2</div>
+                            <h4 class="h6 fw-bold">Revisa horarios y asientos</h4>
+                            <p class="mb-0 small">Compara las salidas y verifica los cupos libres.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="paso-reserva p-3 h-100">
+                            <div class="paso-numero">3</div>
+                            <h4 class="h6 fw-bold">Reserva tu boleto</h4>
+                            <p class="mb-0 small">Completa tus datos y confirma la reserva.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="paso-reserva p-3 h-100">
+                            <div class="paso-numero">4</div>
+                            <h4 class="h6 fw-bold">Recibe la confirmación</h4>
+                            <p class="mb-0 small">Guarda tu código y preséntate en la terminal.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+<article class="mt-5">
+                <h3 class="h4 text-center mb-3" style="color: var(--verde);">Video relacionado</h3>
+                <p class="text-center">Mira este video relacionado con el proyecto:</p>
+                <div class="ratio ratio-16x9 mx-auto" style="max-width: 800px;">
+                    <iframe src="https://www.youtube.com/embed/OIdNX_LABQc"
+                            srcdoc="<style>html,body{margin:0;height:100%;background:#000}a{display:block;position:relative;height:100%}img{width:100%;height:100%;object-fit:cover;display:block}span{position:absolute;top:50%;left:50%;width:72px;height:50px;margin:-25px 0 0 -36px;background:#f00;border-radius:14px}span::after{content:'';position:absolute;top:14px;left:29px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}a:hover span{background:#c00}</style><a href='https://www.youtube.com/watch?v=OIdNX_LABQc' target='_blank' rel='noopener' aria-label='Ver el video en YouTube'><img src='https://img.youtube.com/vi/OIdNX_LABQc/hqdefault.jpg' alt='Miniatura del video'><span></span></a>"
+                            title="Video relacionado con el sistema de reserva de pasajes de transporte"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+                </div>
+                <p class="text-center mt-3">
+                    <a href="https://youtu.be/OIdNX_LABQc" target="_blank" rel="noopener">Ver el video directamente en YouTube</a>
+                </p>
+            </article>
+        </section>
+
+        <!-- ================= CONTACTO ================= -->
+        <section id="contacto" class="seccion-contenido">
+            <h2 class="titulo-seccion">Contacto</h2>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="datos-contacto p-3">
+                        <p class="mb-2"><strong>Correo electrónico:</strong><br>
+                            <a href="mailto:la.cabezasn@uea.edu.ec">la.cabezasn@uea.edu.ec</a></p>
+                        <p class="mb-2"><strong>Teléfono:</strong><br>
+                            <a href="tel:+593989964302">0989964302</a></p>
+                        <p class="mb-3"><strong>Dirección:</strong><br>
+                            Juan Bautista Aguirre</p>
+
+                        <div class="d-grid gap-2">
+                            <a href="mailto:la.cabezasn@uea.edu.ec" class="btn boton-principal">Escribir un correo</a>
+                            <a href="https://wa.me/593989964302" target="_blank" rel="noopener" class="btn boton-secundario">WhatsApp</a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Bautista+Aguirre" target="_blank" rel="noopener" class="btn boton-secundario">Ver ubicación</a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="btn boton-secundario">Facebook</a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn boton-secundario">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <form id="formulario-contacto" class="formulario-contacto">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="correo" name="correo" placeholder="nombre@correo.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <input type="text" class="form-control" id="asunto" name="asunto" placeholder="Motivo de tu mensaje" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn boton-principal">Enviar mensaje</button>
+                            </div>
+                        </div>
+                        <div id="confirmacion" class="alert alert-success mt-3 d-none" role="alert">
+                            Se abrió tu programa de correo con el mensaje listo para enviar.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= INFORMACIÓN COMPLEMENTARIA ================= -->
+    <aside class="container mb-4">
+        <div class="aside-caja p-3 m-3">
+            <h2>Información importante</h2>
+            <ul class="mb-0">
+                <li>Horario de atención: lunes a viernes, de 08:00 a 18:00.</li>
+                <li>Promoción: descuento para estudiantes presentando su carné.</li>
+                <li>Recomendación: reserva con anticipación en feriados y fechas de alta demanda.</li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer class="pie-pagina text-center">
+        <div class="container">
+            <p class="mb-0">Luis Adrian Cabezas Navarrete | Desarrollo de Aplicaciones Web | 2026</p>
+        </div>
+    </footer>
+
+    <!-- ================= VENTANAS DE INFORMACIÓN DE SERVICIOS ================= -->
+
+    <div class="modal fade" id="modal-rutas" tabindex="-1" aria-labelledby="titulo-rutas" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-rutas">🗺️ Consulta de rutas</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2"><strong>Ruta de ejemplo (ficticia)</strong></p>
+                    <ol class="ruta-linea">
+                        <li><span class="ruta-punto"></span>Juan Bautista Aguirre<small>Origen</small></li>
+                        <li><span class="ruta-punto"></span>Daule<small>Parada intermedia</small></li>
+                        <li><span class="ruta-punto"></span>Guayaquil<small>Destino</small></li>
+                    </ol>
+                    <p class="small text-muted">Distancia aproximada: 55 km &middot; Duración estimada: 1 h 20 min &middot; Paradas: 1</p>
+
+                    <h3 class="h6 fw-bold mt-4">Otras rutas disponibles (ejemplo)</h3>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr><th>Origen</th><th>Destino</th><th>Duración</th><th>Valor</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Daule</td><td>Guayaquil</td><td>45 min</td><td>$1,25</td></tr>
+                                <tr><td>Salitre</td><td>Guayaquil</td><td>1 h 10 min</td><td>$1,75</td></tr>
+                                <tr><td>Guayaquil</td><td>Cuenca</td><td>4 h</td><td>$8,50</td></tr>
+                                <tr><td>Guayaquil</td><td>Quito</td><td>8 h</td><td>$12,00</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-muted mb-0">Los datos son ficticios y sirven solo para ilustrar el proyecto.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-horarios" tabindex="-1" aria-labelledby="titulo-horarios" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-horarios">🕒 Horarios de salida</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2"><strong>Ruta de ejemplo:</strong> Daule &rarr; Guayaquil &middot; Sábado 26 de diciembre de 2026</p>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr><th>Salida</th><th>Llegada</th><th>Unidad</th><th>Estado</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>06:00</td><td>06:45</td><td>Bus 101</td><td><span class="badge text-bg-success">A tiempo</span></td></tr>
+                                <tr><td>09:30</td><td>10:15</td><td>Bus 102</td><td><span class="badge text-bg-success">A tiempo</span></td></tr>
+                                <tr><td>13:00</td><td>13:45</td><td>Bus 103</td><td><span class="badge text-bg-warning">Pocos cupos</span></td></tr>
+                                <tr><td>17:30</td><td>18:15</td><td>Bus 104</td><td><span class="badge text-bg-secondary">Programado</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-muted mb-0">Frecuencia aproximada: una salida cada 3 horas. Datos ficticios de ejemplo.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-asientos" tabindex="-1" aria-labelledby="titulo-asientos" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-asientos">💺 Disponibilidad de asientos</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Toca un asiento libre para seleccionarlo. Ejemplo para el viaje Daule &rarr; Guayaquil de las 09:30.</p>
+                    <div class="leyenda-asientos mb-3">
+                        <span><i class="asiento libre"></i> Libre</span>
+                        <span><i class="asiento elegido"></i> Elegido</span>
+                        <span><i class="asiento ocupado"></i> Ocupado</span>
+                    </div>
+                    <div class="bus-frente text-center small text-muted">&#128652; Frente del bus</div>
+                    <div class="mapa-asientos" id="mapa-asientos">
+                        <button type="button" class="asiento libre" data-asiento="1" aria-label="Asiento 1 libre">1</button><button type="button" class="asiento libre" data-asiento="2" aria-label="Asiento 2 libre">2</button><span></span><button type="button" class="asiento ocupado" disabled aria-label="Asiento 3 ocupado">3</button><button type="button" class="asiento ocupado" disabled aria-label="Asiento 4 ocupado">4</button>
+                        <button type="button" class="asiento libre" data-asiento="5" aria-label="Asiento 5 libre">5</button><button type="button" class="asiento libre" data-asiento="6" aria-label="Asiento 6 libre">6</button><span></span><button type="button" class="asiento libre" data-asiento="7" aria-label="Asiento 7 libre">7</button><button type="button" class="asiento libre" data-asiento="8" aria-label="Asiento 8 libre">8</button>
+                        <button type="button" class="asiento ocupado" disabled aria-label="Asiento 9 ocupado">9</button><button type="button" class="asiento ocupado" disabled aria-label="Asiento 10 ocupado">10</button><span></span><button type="button" class="asiento libre" data-asiento="11" aria-label="Asiento 11 libre">11</button><button type="button" class="asiento libre" data-asiento="12" aria-label="Asiento 12 libre">12</button>
+                        <button type="button" class="asiento libre" data-asiento="13" aria-label="Asiento 13 libre">13</button><button type="button" class="asiento ocupado" disabled aria-label="Asiento 14 ocupado">14</button><span></span><button type="button" class="asiento libre" data-asiento="15" aria-label="Asiento 15 libre">15</button><button type="button" class="asiento libre" data-asiento="16" aria-label="Asiento 16 libre">16</button>
+                        <button type="button" class="asiento libre" data-asiento="17" aria-label="Asiento 17 libre">17</button><button type="button" class="asiento libre" data-asiento="18" aria-label="Asiento 18 libre">18</button><span></span><button type="button" class="asiento ocupado" disabled aria-label="Asiento 19 ocupado">19</button><button type="button" class="asiento ocupado" disabled aria-label="Asiento 20 ocupado">20</button>
+                        <button type="button" class="asiento libre" data-asiento="21" aria-label="Asiento 21 libre">21</button><button type="button" class="asiento libre" data-asiento="22" aria-label="Asiento 22 libre">22</button><span></span><button type="button" class="asiento libre" data-asiento="23" aria-label="Asiento 23 libre">23</button><button type="button" class="asiento libre" data-asiento="24" aria-label="Asiento 24 libre">24</button>
+                        <button type="button" class="asiento ocupado" disabled aria-label="Asiento 25 ocupado">25</button><button type="button" class="asiento libre" data-asiento="26" aria-label="Asiento 26 libre">26</button><span></span><button type="button" class="asiento ocupado" disabled aria-label="Asiento 27 ocupado">27</button><button type="button" class="asiento libre" data-asiento="28" aria-label="Asiento 28 libre">28</button>
+                        <button type="button" class="asiento libre" data-asiento="29" aria-label="Asiento 29 libre">29</button><button type="button" class="asiento libre" data-asiento="30" aria-label="Asiento 30 libre">30</button><span></span><button type="button" class="asiento ocupado" disabled aria-label="Asiento 31 ocupado">31</button><button type="button" class="asiento libre" data-asiento="32" aria-label="Asiento 32 libre">32</button>
+                        </div>
+                    <p class="text-center mt-3 mb-0">Asientos seleccionados: <strong id="asientos-elegidos">ninguno</strong></p>
+                    <p class="text-center small text-muted mb-0">Libres: 22 de 32 asientos.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-reserva" tabindex="-1" aria-labelledby="titulo-reserva" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-reserva">🎫 Reserva de boletos</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Así se verá el resumen de tu boleto antes de confirmar (ejemplo):</p>
+                    <div class="boleto">
+                        <div class="boleto-cabecera">
+                            <strong>Reserva de pasaje</strong>
+                            <span>Boleto de ejemplo</span>
+                        </div>
+                        <div class="boleto-cuerpo">
+                            <div class="row g-3">
+                                <div class="col-sm-6"><small>Pasajero</small><br><strong>Nombre del pasajero</strong></div>
+                                <div class="col-sm-6"><small>Ruta</small><br><strong>Daule &rarr; Guayaquil</strong></div>
+                                <div class="col-sm-4"><small>Fecha</small><br><strong>26/12/2026</strong></div>
+                                <div class="col-sm-4"><small>Hora de salida</small><br><strong>09:30</strong></div>
+                                <div class="col-sm-4"><small>Asiento</small><br><strong>12</strong></div>
+                                <div class="col-sm-6"><small>Unidad</small><br><strong>Bus 102</strong></div>
+                                <div class="col-sm-6"><small>Valor</small><br><strong>$1,25 USD</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="h6 fw-bold mt-4">Para reservar solo necesitas:</h3>
+                    <ul class="mb-0">
+                        <li>Elegir la ruta, la fecha y la hora.</li>
+                        <li>Seleccionar tu asiento.</li>
+                        <li>Ingresar tus datos y confirmar.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-confirmacion" tabindex="-1" aria-labelledby="titulo-confirmacion" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-confirmacion">✅ Confirmación de la reserva</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-success" role="alert">
+                        <strong>&iexcl;Reserva confirmada!</strong> Tu pasaje fue registrado correctamente (ejemplo).
+                    </div>
+                    <p class="mb-1">Código de reserva:</p>
+                    <p class="codigo-reserva">RP-2026-0457</p>
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item d-flex justify-content-between"><span>Ruta</span><strong>Daule &rarr; Guayaquil</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Fecha y hora</span><strong>26/12/2026 &middot; 09:30</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Asiento</span><strong>12</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Estado</span><span class="badge text-bg-success">Confirmada</span></li>
+                    </ul>
+                    <h3 class="h6 fw-bold">Recomendaciones para tu viaje</h3>
+                    <ul class="mb-0">
+                        <li>Llega a la terminal 30 minutos antes de la salida.</li>
+                        <li>Presenta tu documento de identidad y tu código de reserva.</li>
+                        <li>Revisa tu correo electrónico: allí llegará el comprobante.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-atencion" tabindex="-1" aria-labelledby="titulo-atencion" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-servicio">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="titulo-atencion">💬 Atención al pasajero</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Si tienes dudas antes o después de reservar, nuestro equipo te ayuda por estos canales:</p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="datos-contacto p-3 h-100">
+                                <strong>Horario de atención</strong><br>
+                                Lunes a viernes<br>
+                                de 08:00 a 18:00
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="datos-contacto p-3 h-100">
+                                <strong>Te ayudamos con</strong>
+                                <ul class="mb-0 ps-3">
+                                    <li>Consultas sobre rutas y horarios</li>
+                                    <li>Cambios en tu reserva</li>
+                                    <li>Dudas sobre tu boleto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="mailto:la.cabezasn@uea.edu.ec" class="btn boton-principal">Escribir un correo</a>
+                        <a href="https://wa.me/593989964302" target="_blank" rel="noopener" class="btn boton-secundario">WhatsApp</a>
+                        <a href="tel:+593989964302" class="btn boton-secundario">Llamar</a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="#contacto" class="btn boton-principal" data-bs-dismiss="modal">Ir a Contacto</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS (necesario para el menú desplegable en celulares) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Formulario: abre el correo con los datos escritos -->
+    <script>
+        document.getElementById("formulario-contacto").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            var nombre = document.getElementById("nombre").value;
+            var correo = document.getElementById("correo").value;
+            var asunto = document.getElementById("asunto").value;
+            var mensaje = document.getElementById("mensaje").value;
+
+            var cuerpo = "Nombre: " + nombre + "\nCorreo: " + correo + "\n\n" + mensaje;
+
+            window.location.href = "mailto:la.cabezasn@uea.edu.ec" +
+                "?subject=" + encodeURIComponent(asunto) +
+                "&body=" + encodeURIComponent(cuerpo);
+
+            document.getElementById("confirmacion").classList.remove("d-none");
+            this.reset();
+        });
+    </script>
+
+    <!-- Selección de asientos de ejemplo -->
+    <script>
+        document.getElementById("mapa-asientos").addEventListener("click", function (evento) {
+            var boton = evento.target.closest(".asiento.libre, .asiento.elegido");
+            if (!boton) { return; }
+            boton.classList.toggle("libre");
+            boton.classList.toggle("elegido");
+
+            var elegidos = Array.prototype.map.call(
+                this.querySelectorAll(".asiento.elegido"),
+                function (a) { return a.textContent; }
+            );
+            document.getElementById("asientos-elegidos").textContent =
+                elegidos.length ? elegidos.join(", ") : "ninguno";
+        });
+    </script>
+
+</body>
+</html>
